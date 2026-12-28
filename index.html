@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracker · 投稿看板</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap mast">
+<a href="./" class="brand"><img src="mark.svg" alt="" width="36" height="36">Tracker</a>
+<nav aria-label="浏览模式">
+<button data-page="list" class="active"><i data-icon="rows"></i>截稿看板</button>
+<button data-page="calendar"><i data-icon="cal"></i>月历视图</button>
+<button data-page="saved"><i data-icon="star"></i>我的关注 <span id="nSaved">0</span></button>
+</nav>
+<div class="tools">
+<button id="sources"><span class="dot"></span>数据来源</button>
+<span class="clock"><i data-icon="clock"></i>北京时间 <b id="now">--:--:--</b></span>
+</div>
+</div></header>
+<main class="wrap">
+<section class="top">
+<div><h1 id="title">投稿机会</h1><div id="summary" aria-live="polite">正在读取公开征稿数据…</div></div>
+<div class="search"><i data-icon="search"></i><input id="q" type="search" aria-label="搜索" placeholder="搜索会议、期刊、领域或关键词" autocomplete="off"><kbd>/</kbd></div>
+<button class="primary" id="export"><i data-icon="down"></i>导出日历</button>
+</section>
+<div class="workspace">
+<aside class="panel"><div class="sideHead"><strong><i data-icon="sliders"></i>筛选条件</strong><button class="reset"><i data-icon="reset"></i>重置</button></div>
+<div id="filters"></div>
+</aside>
+<div class="content">
+<section class="panel results">
+<div class="bar" id="listBar">
+<div id="ranges" role="group" aria-label="截止时间范围"></div>
+<label class="sort"><i data-icon="sort"></i><select id="order" aria-label="排序方式">
+<option value="next">最近节点</option><option value="full">最终截止</option><option value="name">名称 A–Z</option><option value="ccf">CCF 等级</option></select><i data-icon="chev"></i></label>
+</div>
+<div id="calendarBar" class="bar" hidden>
+<div class="months"><button id="prev" aria-label="上个月"><i data-icon="left"></i></button><b id="month"></b><button id="next" aria-label="下个月"><i data-icon="right"></i></button><button id="today">本月</button></div>
+<div class="legend"><span>摘要</span><span>全文 / 投稿</span><label><input type="checkbox" id="onlyStars">仅关注</label></div>
+</div>
+<div id="data" aria-live="polite"></div>
+<div id="more" hidden><button>加载更多</button></div>
+</section>
+<footer><div id="sync"></div><span>会议数据来自 <a href="https://ccfddl.com/" target="_blank" rel="noopener noreferrer">CCFDDL</a> · 扩展征稿由 Tracker 整理</span></footer>
+</div></div>
+</main>
+<dialog id="drawer" aria-labelledby="drawerTitle"><div class="dialogBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>请启用 JavaScript 后查看投稿看板。</noscript>
+</body></html>
